@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="mk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Матурска Вечер Славе</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="description" content="Покана за матурска вечер — 12 јуни 2026, Delta Pizza Restaurant" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Матурска Вечер — Славе" />
+  <meta property="og:description"
+    content="Поканети сте на матурска вечер на 12 јуни 2026 во 20:00 ч. — Delta Pizza Restaurant" />
+  <meta property="og:url" content="YOUR_PAGE_URL_HERE" />
+  <meta property="og:image" content="YOUR_IMAGE_URL_HERE" />
+  <meta property="og:locale" content="mk_MK" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bone: #F5F0E8;
+      --cream: #EDE5D0;
+      --sand: #D4C4A0;
+      --warm: #B8A07A;
+      --brown: #7A5C3C;
+      --dark: #3E2C1A;
+      --ink: #2A1D0E;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: var(--bone);
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── Grain texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: .35;
+    }
+
+    /* ══════════════════════════════
+       CAP INTRO OVERLAY
+    ══════════════════════════════ */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bone);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      animation: overlayFade 0.6s ease 2.8s forwards;
+    }
+
+    @keyframes overlayFade {
+      to {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    #cap-wrapper {
+      animation: capEntrance 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both,
+        capExit 0.7s cubic-bezier(0.55, 0, 1, 0.45) 2s forwards;
+    }
+
+    @keyframes capEntrance {
+      from {
+        transform: scale(0.2) translateY(60px);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes capExit {
+      from {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: scale(0.4) translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    /* ── SVG Graduation Cap ── */
+    .grad-cap-svg {
+      width: 140px;
+      height: 140px;
+      filter: drop-shadow(0 8px 24px rgba(122, 92, 60, 0.25));
+    }
+
+    /* ══════════════════════════════
+       PAGE CONTENT
+    ══════════════════════════════ */
+    main {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px 80px;
+      opacity: 0;
+      animation: contentReveal 1s ease 3s forwards;
+    }
+
+    @keyframes contentReveal {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ── Decorative border frame ── */
+    .frame {
+      width: 100%;
+      max-width: 720px;
+      border: 1.5px solid var(--sand);
+      padding: 60px 52px 56px;
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 252, 245, 0.9) 0%, rgba(237, 229, 208, 0.55) 100%);
+      backdrop-filter: blur(4px);
+      box-shadow:
+        0 2px 0 var(--sand),
+        0 4px 0 rgba(122, 92, 60, 0.15),
+        inset 0 0 60px rgba(212, 196, 160, 0.12);
+    }
+
+    /* Corner ornaments */
+    .frame::before,
+    .frame::after,
+    .frame .corner-bl,
+    .frame .corner-br {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--brown);
+      border-style: solid;
+    }
+
+    .frame::before {
+      top: 10px;
+      left: 10px;
+      border-width: 1.5px 0 0 1.5px;
+    }
+
+    .frame::after {
+      top: 10px;
+      right: 10px;
+      border-width: 1.5px 1.5px 0 0;
+    }
+
+    .frame .corner-bl {
+      bottom: 10px;
+      left: 10px;
+      border-width: 0 0 1.5px 1.5px;
+    }
+
+    .frame .corner-br {
+      bottom: 10px;
+      right: 10px;
+      border-width: 0 1.5px 1.5px 0;
+    }
+
+    /* ── Tiny cap in header ── */
+    .cap-icon {
+      display: block;
+      margin: 0 auto 28px;
+      width: 52px;
+      height: 52px;
+      opacity: 0;
+      animation: iconDrop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 3.5s forwards;
+    }
+
+    @keyframes iconDrop {
+      from {
+        transform: translateY(-20px) scale(0.6);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ── Year badge ── */
+    .year-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      color: var(--warm);
+      text-align: center;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 3.7s forwards;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 auto 32px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 3.8s forwards;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--sand);
+    }
+
+    .divider-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--brown);
+      transform: rotate(45deg);
+    }
+
+    /* ── Main heading ── */
+    .headline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(13px, 3.2vw, 17px);
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-align: center;
+      line-height: 1.6;
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 4s forwards;
+    }
+
+    /* ── Script text ── */
+    .script-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(42px, 9vw, 72px);
+      font-weight: 300;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 4.15s forwards;
+    }
+
+    .script-text span {
+      color: var(--brown);
+    }
+
+    /* ── Sub-phrase ── */
+    .subphrase {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(16px, 3.5vw, 22px);
+      color: var(--warm);
+      text-align: center;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 4.3s forwards;
+    }
+
+    /* ── Info pills ── */
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 4.5s forwards;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 32px;
+      border: 1px solid var(--sand);
+      background: rgba(255, 250, 242, 0.7);
+      border-radius: 2px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      color: var(--dark);
+      min-width: 200px;
+    }
+
+    /* ── Map intro text ── */
+    .map-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(22px, 4.5vw, 32px);
+      font-weight: 300;
+      color: var(--warm);
+      text-align: center;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 4.7s forwards;
+    }
+
+    .map-wrap {
+      width: 100%;
+      border: 1.5px solid var(--sand);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(62, 44, 26, 0.12);
+      opacity: 0;
+      animation: fadeUp 0.8s ease 4.9s forwards;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 300px;
+      display: block;
+      border: none;
+      filter: sepia(20%) saturate(85%) brightness(1.04);
+    }
+
+    /* ── Footer ── */
+    .footer-line {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 5.1s forwards;
+    }
+
+    .footer-line .divider-line {
+      background: var(--sand);
+    }
+
+    .footer-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--warm);
+      white-space: nowrap;
+    }
+
+    @keyframes fadeUp {
+      from {
+        transform: translateY(16px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 560px) {
+      .frame {
+        padding: 44px 24px 40px;
+      }
+
+      .info-row {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ INTRO OVERLAY ══ -->
+  <div id="intro-overlay" aria-hidden="true">
+    <div id="cap-wrapper">
+      <!-- SVG Graduation Cap -->
+      <svg class="grad-cap-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Board / mortarboard top -->
+        <polygon points="100,40 185,80 100,120 15,80" fill="#7A5C3C" opacity="0.95" />
+        <!-- Board highlight -->
+        <polygon points="100,40 185,80 100,120 15,80" fill="none" stroke="#B8A07A" stroke-width="1.5" opacity="0.6" />
+        <!-- Cap body / hat crown -->
+        <rect x="72" y="80" width="56" height="42" rx="3" fill="#3E2C1A" />
+        <!-- Tassel string -->
+        <line x1="175" y1="80" x2="175" y2="130" stroke="#B8A07A" stroke-width="2.5" stroke-linecap="round" />
+        <!-- Tassel end ball -->
+        <circle cx="175" cy="135" r="6" fill="#D4C4A0" />
+        <!-- Tassel fringe -->
+        <line x1="170" y1="134" x2="166" y2="150" stroke="#B8A07A" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="175" y1="136" x2="175" y2="152" stroke="#B8A07A" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="180" y1="134" x2="184" y2="150" stroke="#B8A07A" stroke-width="1.5" stroke-linecap="round" />
+        <!-- Center shine -->
+        <ellipse cx="100" cy="75" rx="30" ry="5" fill="white" opacity="0.08" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <main>
+    <article class="frame">
+      <div class="corner-bl"></div>
+      <div class="corner-br"></div>
+
+      <!-- Tiny cap icon -->
+      <svg class="cap-icon" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="100,40 185,80 100,120 15,80" fill="#7A5C3C" opacity="0.95" />
+        <rect x="72" y="80" width="56" height="42" rx="3" fill="#3E2C1A" />
+        <line x1="175" y1="80" x2="175" y2="130" stroke="#B8A07A" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="175" cy="135" r="6" fill="#D4C4A0" />
+        <line x1="170" y1="134" x2="166" y2="150" stroke="#B8A07A" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="175" y1="136" x2="175" y2="152" stroke="#B8A07A" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="180" y1="134" x2="184" y2="150" stroke="#B8A07A" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+
+      <p class="year-badge">— &nbsp; 2 0 2 6 &nbsp; —</p>
+
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <h1 class="headline">Поканети сте на</h1>
+      <p class="script-text">Матурска Вечер</p>
+
+      <!-- Date & Time pills -->
+      <div class="info-row">
+        <div class="pill">12 јуни 2026</div>
+        <div class="pill">20:00 ч.</div>
+      </div>
+
+      <!-- Map -->
+      <p class="map-intro">во</p>
+      <div class="map-wrap">
+        <iframe title="Delta Pizza Restaurant — локација" loading="lazy" allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.530485692804!2d22.5573291!3d41.3190766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13561c5aa8ca899f%3A0xf967e56e6371d40!2sDelta%20-%20Pizza%20Restaurant!5e0!3m2!1smk!2smk!4v1715000000000!5m2!1smk!2smk">
+        </iframe>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-line">
+        <span class="divider-line"></span>
+        <span class="footer-text">Ве очекуваме</span>
+        <span class="divider-line"></span>
+      </div>
+    </article>
+  </main>
+
+</body>
+
+</html>
